@@ -1,0 +1,6 @@
+{
+  "block.rubmod.cash_register": "Cash Register",
+  "item.rubmod.phone": "Phone",
+  "itemGroup.rubmod.main": "Ruble Shop",
+  "message.rubmod.no_price": "The register doesn't buy this item"
+}
