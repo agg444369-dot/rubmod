@@ -1,4 +1,6 @@
 {
   "block.rubmod.cash_register": "Касса",
+  "item.rubmod.phone": "Телефон",
+  "itemGroup.rubmod.main": "Рублёвый магазин",
   "message.rubmod.no_price": "Касса не покупает этот предмет"
 }

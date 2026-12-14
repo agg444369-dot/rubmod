@@ -6,14 +6,18 @@ import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.util.Identifier;
 
-/** Пакет сервер -> клиент: текущий баланс и долг игрока. */
-public record SyncPayload(long balance, long debt) implements CustomPayload {
+public record SyncPayload(long balance, long debt, long credit, long earnedToday, long earnedYesterday)
+        implements CustomPayload {
+
     public static final CustomPayload.Id<SyncPayload> ID =
-            new CustomPayload.Id<>(Identifier.of(RubMod.MOD_ID, "sync"));
+            new CustomPayload.Id<>(Identifier.of("rubmod", "sync"));
 
     public static final PacketCodec<RegistryByteBuf, SyncPayload> CODEC = PacketCodec.tuple(
             PacketCodecs.VAR_LONG, SyncPayload::balance,
             PacketCodecs.VAR_LONG, SyncPayload::debt,
+            PacketCodecs.VAR_LONG, SyncPayload::credit,
+            PacketCodecs.VAR_LONG, SyncPayload::earnedToday,
+            PacketCodecs.VAR_LONG, SyncPayload::earnedYesterday,
             SyncPayload::new);
 
     @Override
