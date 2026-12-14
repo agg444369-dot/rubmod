@@ -42,7 +42,7 @@ public class RubMod implements ModInitializer {
     public static final Map<Item, Integer> PRICES = new HashMap<>();
 
     @Override
-    public void onInitialize() {
+    public void onInitialize() {ru.rubmod.furniture.Furniture.init();
         PRICES.put(Items.APPLE, 10);
         PRICES.put(Items.BREAD, 15);
         PRICES.put(Items.COOKED_BEEF, 40);
