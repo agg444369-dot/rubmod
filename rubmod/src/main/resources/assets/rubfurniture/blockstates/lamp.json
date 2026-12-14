@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=true": {
+   "model": "rubfurniture:block/lamp"
+  },
+  "lit=false": {
+   "model": "rubfurniture:block/lamp_off"
+  }
+ }
+}
