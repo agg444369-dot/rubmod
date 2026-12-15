@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "rubmod",
+  "version": "${version}",
+  "name": "Рублёвый магазин",
+  "description": "Работа в магазине, рубли, кредиты, коллекторы и квартиры.",
+  "authors": ["you"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ru.rubmod.RubMod"],
+    "client": ["ru.rubmod.RubModClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

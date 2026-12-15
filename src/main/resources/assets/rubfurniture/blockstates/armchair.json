@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "rubfurniture:block/armchair"
+  },
+  "facing=east": {
+   "model": "rubfurniture:block/armchair",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "rubfurniture:block/armchair",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "rubfurniture:block/armchair",
+   "y": 270
+  }
+ }
+}
