@@ -42,7 +42,12 @@ public class RubMod implements ModInitializer {
     public static final Map<Item, Integer> PRICES = new HashMap<>();
 
     @Override
-    public void onInitialize() {ru.rubmod.furniture.Furniture.init();
+    public void onInitialize() {
+        // Мебель (стул, стол, лампа, кресло)
+        ru.rubmod.furniture.Furniture.init();
+        // Недвижимость: дома, квартиры, суд, ограбления
+        ru.rubmod.property.Realty.init();
+
         PRICES.put(Items.APPLE, 10);
         PRICES.put(Items.BREAD, 15);
         PRICES.put(Items.COOKED_BEEF, 40);
@@ -56,6 +61,10 @@ public class RubMod implements ModInitializer {
         PRICES.put(Items.DIAMOND, 500);
 
         PayloadTypeRegistry.playS2C().register(SyncPayload.ID, SyncPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(BankSyncPayload.ID, BankSyncPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(BankActionPayload.ID, BankActionPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(BankActionPayload.ID, (payload, context) ->
+                Bank.handle(context.player(), payload.action(), payload.amount()));
 
         Identifier registerId = Identifier.of(MOD_ID, "cash_register");
         CASH_REGISTER = Registry.register(Registries.BLOCK, registerId,
@@ -75,6 +84,8 @@ public class RubMod implements ModInitializer {
                         .entries((context, entries) -> {
                             entries.add(CASH_REGISTER_ITEM);
                             entries.add(PHONE);
+                            entries.add(ru.rubmod.property.Realty.SIGN_ITEM);
+                            entries.add(ru.rubmod.property.Realty.WAND);
                         })
                         .build());
 
@@ -88,6 +99,8 @@ public class RubMod implements ModInitializer {
                 }
             }
         });
+
+        ServerTickEvents.END_SERVER_TICK.register(Bank::onTick);
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(CommandManager.literal("rub")
@@ -115,7 +128,8 @@ public class RubMod implements ModInitializer {
                                             ServerPlayerEntity p = ctx.getSource().getPlayerOrThrow();
                                             long amount = LongArgumentType.getLong(ctx, "amount");
                                             long got = MoneyState.get(ctx.getSource().getServer())
-                                                    .takeCredit(p.getUuid(), amount, CREDIT_LIMIT);
+                                                    .takeCredit(p.getUuid(), amount, CREDIT_LIMIT,
+                                                            MoneyState.currentDay(ctx.getSource().getServer()));
                                             sync(p);
                                             if (got <= 0) {
                                                 return say(ctx.getSource(), "Лимит кредита исчерпан: " + Money.fmt(CREDIT_LIMIT));
@@ -177,5 +191,7 @@ public class RubMod implements ModInitializer {
         ServerPlayNetworking.send(player, new SyncPayload(
                 s.getBalance(id), s.getDebt(id), s.getCredit(id),
                 s.getEarnedToday(id, day), s.getEarnedYesterday(id, day)));
+        ServerPlayNetworking.send(player, new BankSyncPayload(
+                s.getMinDue(id), s.getDaysLeft(id, day), s.getOverdueDays(id), CREDIT_LIMIT));
     }
 }
