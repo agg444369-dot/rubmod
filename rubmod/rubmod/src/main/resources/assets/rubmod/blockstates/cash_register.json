@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "rubmod:block/cash_register" },
+    "facing=east":  { "model": "rubmod:block/cash_register", "y": 90 },
+    "facing=south": { "model": "rubmod:block/cash_register", "y": 180 },
+    "facing=west":  { "model": "rubmod:block/cash_register", "y": 270 }
+  }
+}
